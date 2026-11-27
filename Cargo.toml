@@ -1,0 +1,24 @@
+[package]
+name = "youtube-subscribers"
+version = "0.2.1"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Braiins Deck WASM widget displaying live YouTube channel subscriber count by handle."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+bmc-wasm-sdk = { git = "https://github.com/BraiinsForge/bmc-main", tag = "v26.10.1" }
+
+[profile.dev]
+opt-level = "z"
+lto = true
+panic = "abort"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
+panic = "abort"
+strip = true

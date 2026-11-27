@@ -1,0 +1,70 @@
+{
+  "uid": "e47b9c2a-3f81-4d6e-9b15-8c2a4f0d7e31",
+  "version": "0.2.1",
+  "name": "YouTube Subscribers",
+  "subname": "Channel Stats",
+  "description": "Display YouTube channel subscriber count by @handle",
+  "author": {
+    "name": "Jirka Herník",
+    "url": "https://github.com/rammicz/braiins-deck-youtube-subscribers"
+  },
+  "binary": "bin/youtube-subscribers",
+  "icon": "assets/icon.svg",
+  "category": "media",
+  "settings": [],
+  "supported_viewports": [
+    {
+      "type": "rectangular",
+      "min_width": 317,
+      "max_width": 1280,
+      "min_height": 238,
+      "max_height": 480
+    },
+    {
+      "type": "round",
+      "min_width": 480,
+      "max_width": 480,
+      "min_height": 480,
+      "max_height": 480
+    }
+  ],
+  "params": {
+    "handle": {
+      "name": "YouTube Handle",
+      "description": "Channel handle on YouTube (e.g. @jirkahernik)",
+      "type": "string",
+      "default_value": "@jirkahernik",
+      "placeholder": "@jirkahernik",
+      "min_length": 2,
+      "max_length": 64
+    },
+    "show_channel_logo": {
+      "name": "Show channel logo",
+      "description": "Display the channel avatar image in the header",
+      "type": "boolean",
+      "default_value": true
+    },
+    "show_channel_name": {
+      "name": "Show channel name",
+      "description": "Display the channel title in the header",
+      "type": "boolean",
+      "default_value": true
+    },
+    "show_video_count": {
+      "name": "Show video count",
+      "description": "Display the channel video count in the footer",
+      "type": "boolean",
+      "default_value": true
+    },
+    "refresh_minutes": {
+      "name": "Refresh interval",
+      "description": "How often to refresh subscriber count",
+      "type": "integer",
+      "default_value": 5,
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "min"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+name: Build and Release NAR
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.99.1"
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run unit tests
+        run: cargo test
+
+      - name: Build WASM widget
+        run: cargo build --target wasm32-unknown-unknown --release
+
+      - name: Package .nar archive
+        run: |
+          python3 .scripts/pack_nar.py \
+            --maintainer rammicz \
+            --name youtube-subscribers \
+            --manifest manifest.json \
+            --wasm target/wasm32-unknown-unknown/release/youtube_subscribers.wasm \
+            --icon assets/icon.svg \
+            --protocol-major 0 \
+            --output dist/youtube-subscribers.nar
+
+      - name: Upload .nar build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-subscribers-nar
+          path: dist/youtube-subscribers.nar
+
+      - name: Attach .nar to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/youtube-subscribers.nar
+          generate_release_notes: true
