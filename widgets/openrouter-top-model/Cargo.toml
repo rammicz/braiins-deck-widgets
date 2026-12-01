@@ -1,0 +1,15 @@
+[package]
+name = "openrouter-top-model"
+version = "0.2.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Braiins Deck WASM widget displaying the #1 most used LLM model on OpenRouter with a sparkline chart."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+bmc-wasm-sdk.workspace = true
+deck-charts.workspace = true
+openrouter.workspace = true

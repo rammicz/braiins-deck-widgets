@@ -1,86 +1,105 @@
-# YouTube Subscribers — Braiins Deck Widget
+# Rammi's Braiins Deck Widgets
 
-A lightweight WebAssembly (`.nar`) widget for **Braiins Deck** (and compatible Braiins display devices) that shows any YouTube channel's live subscriber count, circular channel logo, channel name, and total video count — **without needing a YouTube API key**.
+A collection of lightweight, open-source WebAssembly (`.nar`) widgets for **Braiins Deck** (and compatible Braiins display devices), built in Rust against the official `bmc-wasm-sdk`.
 
-## Features
+All widgets work **out of the box without mandatory API keys**, adapt cleanly across every Braiins Deck viewport (**Small** `317×238`, **Medium** `638×238`, **Large** `638×480`, **Full** `1280×480`, and **Round** `480×480`), and keep last known data visible during transient network glitches.
 
-- **Zero API key setup** — enter any YouTube `@handle` (default `@jirkahernik`) or paste a channel URL.
-- **Optional circular channel logo** — automatically downloads and renders the channel's avatar in the header, or falls back to a crisp YouTube badge when disabled.
-- **Responsive across all Braiins Deck layouts** — scales cleanly for **Small** (`317×238`), **Medium** (`638×238`), **Large** (`638×480`), **Full** (`1280×480`), and **Round** (`480×480`) viewports.
-- **Resilient polling** — caches the resolved channel ID, keeps last known stats visible during transient network glitches, and lets you configure the refresh interval (`1–60 min`).
-- **Tiny footprint** — ~100 KB `.nar` archive built in Rust against the official `bmc-wasm-sdk`.
+---
+
+## Widgets Included
+
+| Widget | Description | API Key Needed? | Download (`.nar`) |
+| :--- | :--- | :--- | :--- |
+| **[OpenRouter Top Model](widgets/openrouter-top-model/)** | `#1` most used LLM model on OpenRouter with a Bitcoin-ticker-style sparkline chart & Top 5 breakdown. | **Optional** (zero-setup via public rankings, or add a free OpenRouter key for instant multi-day daily history) | [`openrouter-top-model.nar`](https://github.com/rammicz/braiins-deck-widgets/releases/latest/download/openrouter-top-model.nar) |
+| **[OpenRouter Top Agent](widgets/openrouter-top-agent/)** | `#1` most used AI agent / app on OpenRouter (`24H` / `7D` / `30D`) with a live trend sparkline & pace delta. | **Optional** (zero-setup via public rankings, or add a free OpenRouter key for Data API) | [`openrouter-top-agent.nar`](https://github.com/rammicz/braiins-deck-widgets/releases/latest/download/openrouter-top-agent.nar) |
+| **[GitHub Trending Issue](widgets/github-trending-issue/)** | Most trending open GitHub issue ranked by reactions or comments (`24H` / `7D` / `30D`), with optional repo/language filters & author avatar. | **Optional** (works anonymously; optional GitHub token raises Search API rate limits) | [`github-trending-issue.nar`](https://github.com/rammicz/braiins-deck-widgets/releases/latest/download/github-trending-issue.nar) |
+| **[YouTube Subscribers](widgets/youtube-subscribers/)** | Live subscriber count, circular channel avatar, channel name, and total video count for any YouTube `@handle`. | **No** | [`youtube-subscribers.nar`](https://github.com/rammicz/braiins-deck-widgets/releases/latest/download/youtube-subscribers.nar) |
 
 ---
 
 ## Installation
 
-> **Prerequisite:** Update your Braiins Deck to the latest firmware release (`26.10` or newer, WASM protocol v0).
+> **Prerequisite:** Update your Braiins Deck to firmware **`26.10` or newer** (WASM protocol v0).
 
 ### Option 1: Install via Braiins Deck Web UI (Recommended)
 
-1. Download **`youtube-subscribers.nar`** from the [**Latest Release**](https://github.com/rammicz/braiins-deck-youtube-subscribers/releases/latest).
+1. Download any `.nar` file from the [**Latest Release**](https://github.com/rammicz/braiins-deck-widgets/releases/latest).
 2. Open your Braiins Deck web interface in a browser (e.g. `http://<deck-ip>/`).
 3. Go to **Display Widgets** → **Install Widget**.
-4. Drag and drop `youtube-subscribers.nar` (or browse for it), review the third-party widget notice, and confirm installation.
-5. Add **YouTube Subscribers** (under the **Media** category) to any scene and set your desired `@handle`.
+4. Drag and drop the `.nar` file, review the third-party widget notice, and confirm installation.
+5. Add the widget to any scene and tweak its parameters if desired.
 
 ### Option 2: Install via command line
 
 ```bash
 curl -X POST \
   -H "Content-Type: application/x-nix-archive" \
-  --data-binary @youtube-subscribers.nar \
+  --data-binary @dist/openrouter-top-model.nar \
   http://<deck-ip>/api/install_widget_package
 ```
 
 ---
 
-## Configuration
+## Widget Details & Configuration
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| **YouTube Handle** (`handle`) | string | `@jirkahernik` | YouTube channel handle (with or without `@`, or a full `youtube.com/@handle` URL) |
-| **Show channel logo** (`show_channel_logo`) | boolean | `true` | Displays the channel's circular avatar in the header (when off, shows the YouTube badge) |
-| **Show channel name** (`show_channel_name`) | boolean | `true` | Displays the channel title in the header |
-| **Show video count** (`show_video_count`) | boolean | `true` | Displays the channel's total video count beside the handle in the footer |
-| **Refresh interval** (`refresh_minutes`) | integer (`1–60`) | `5` | How often to refresh subscriber data (in minutes) |
+### 1. OpenRouter Top Model (`openrouter-top-model`)
+- **Hybrid data source:**
+  - **Zero-key mode (default):** Reads live weekly model rankings directly from `openrouter.ai/rankings`, caches historical snapshots in the Deck's KV store to build a live sparkline over time, and renders a ranked curve immediately on first boot.
+  - **Data API mode (optional free key):** Provide any OpenRouter API key (`sk-or-v1-...`, no credits consumed) to fetch `GET /api/v1/datasets/rankings-daily` with an instant 7–30 day daily sparkline chart. Automatically falls back to zero-key mode if the key fails.
+- **Parameters:** `api_key` (optional), `history_days` (`7–30`, default `14`), `show_runner_ups` (`true`), `refresh_minutes` (`5–120`, default `15`).
+
+### 2. OpenRouter Top Agent (`openrouter-top-agent`)
+- **Hybrid data source:**
+  - **Zero-key mode (default):** Cross-links `24H`, `7D`, and `30D` app leaderboards from `openrouter.ai/rankings` to show the `#1` AI agent (e.g. CLI / coding / personal agents), its live daily pace trend (`+X.X%` vs. 7-day average), and an immediate Bitcoin-style sparkline that enriches over time in KV storage.
+  - **Data API mode (optional free key):** Uses `GET /api/v1/datasets/app-rankings` with automatic fallback to public rankings.
+- **Parameters:** `window` (`day` / `week` / `month`), `filter` (`agents` / `all`), `api_key` (optional), `show_runner_ups` (`true`), `refresh_minutes` (`5–120`, default `15`).
+
+### 3. GitHub Trending Issue (`github-trending-issue`)
+- Queries GitHub's public Search Issues API for open issues created within the chosen timeframe, ranked by total **reactions** or **comments**.
+- Displays the repository (`owner/repo #number`), auto-fitted issue headline, crisp vector reaction & comment counters, author circular avatar, tap-to-cycle through the Top 5 trending issues, and an editorial runner-up queue on **Large** and **Full** viewports.
+- **Parameters:** `window` (`1d` / `7d` / `30d`), `sort` (`reactions` / `comments`), `repo` (optional `owner/repo`), `language` (optional, e.g. `rust`), `show_avatar` (`true`), `github_token` (optional), `refresh_minutes` (`5–120`, default `15`).
+
+### 4. YouTube Subscribers (`youtube-subscribers`)
+- Resolves any YouTube `@handle` (default `@jirkahernik`) or channel URL via InnerTube with zero API key setup, optional circular channel avatar, channel title, and total video count.
+- **Parameters:** `handle`, `show_channel_logo`, `show_channel_name`, `show_video_count`, `refresh_minutes`.
 
 ---
+
+## Workspace Architecture
+
+```text
+braiins-deck-widgets/
+├── crates/
+│   ├── deck-charts/              # Shared BTC-style sparklines, leaderboard bars, compact formatters, KV history
+│   └── openrouter/               # Hybrid OpenRouter rankings client (public RSC + official Data API)
+├── widgets/
+│   ├── openrouter-top-model/     # OpenRouter Top Model widget
+│   ├── openrouter-top-agent/     # OpenRouter Top Agent widget
+│   ├── github-trending-issue/    # GitHub Trending Issue widget
+│   └── youtube-subscribers/      # YouTube Subscribers widget
+└── .scripts/
+    ├── pack_nar.py               # Single-widget Nix Archive (.nar) packager
+    └── build_all.py              # Build, validate, package, and optionally upload all widgets
+```
 
 ## Building from Source
 
-Requires Rust (`rustup target add wasm32-unknown-unknown`) and Python 3.10+ (no Nix installation required to create the `.nar` package):
+Requires Rust (`rustup target add wasm32-unknown-unknown`) and Python 3.10+ (no Nix installation required):
 
 ```bash
-# Run unit tests
-cargo test
+# Run all unit tests across crates and widgets
+cargo test --workspace
 
-# Build optimized WASM module
-cargo build --target wasm32-unknown-unknown --release
+# Build and package all 4 widgets into dist/*.nar
+python .scripts/build_all.py
 
-# Package into a Braiins Deck .nar archive
-python .scripts/pack_nar.py \
-  --maintainer rammicz \
-  --name youtube-subscribers \
-  --manifest manifest.json \
-  --wasm target/wasm32-unknown-unknown/release/youtube_subscribers.wasm \
-  --icon assets/icon.svg \
-  --protocol-major 0 \
-  --output dist/youtube-subscribers.nar
+# Or build & upload a single widget directly to your Braiins Deck
+python .scripts/build_all.py --widget openrouter-top-model --upload http://<deck-ip>
 ```
-
-To build and upload directly to your Deck in one step, add `--upload http://<deck-ip>`.
-
----
-
-## How It Works
-
-1. Resolves the configured `@handle` to a channel `browseId` via YouTube's web InnerTube `resolve_url` endpoint and caches it in memory.
-2. Periodically fetches the compact channel header via InnerTube `browse` to read the channel title, subscriber count, video count, and avatar URL.
-3. When **Show channel logo** is enabled, downloads and decodes the avatar bitmap asynchronously via `BitmapSlot::set_fit`.
 
 ---
 
 ## License
 
 Licensed under [GPL-3.0-or-later](LICENSE).
+OpenRouter rankings data is attributed under CC BY 4.0 (`Source: OpenRouter — openrouter.ai/rankings`).

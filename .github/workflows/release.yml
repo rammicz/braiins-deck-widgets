@@ -1,4 +1,4 @@
-name: Build and Release NAR
+name: Build and Release NARs
 
 on:
   push:
@@ -26,31 +26,20 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Run unit tests
-        run: cargo test
+        run: cargo test --workspace
 
-      - name: Build WASM widget
-        run: cargo build --target wasm32-unknown-unknown --release
+      - name: Build & package all WASM widgets
+        run: python3 .scripts/build_all.py
 
-      - name: Package .nar archive
-        run: |
-          python3 .scripts/pack_nar.py \
-            --maintainer rammicz \
-            --name youtube-subscribers \
-            --manifest manifest.json \
-            --wasm target/wasm32-unknown-unknown/release/youtube_subscribers.wasm \
-            --icon assets/icon.svg \
-            --protocol-major 0 \
-            --output dist/youtube-subscribers.nar
-
-      - name: Upload .nar build artifact
+      - name: Upload .nar build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: youtube-subscribers-nar
-          path: dist/youtube-subscribers.nar
+          name: braiins-deck-widgets-nar
+          path: dist/*.nar
 
-      - name: Attach .nar to GitHub Release
+      - name: Attach .nar files to GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/youtube-subscribers.nar
+          files: dist/*.nar
           generate_release_notes: true

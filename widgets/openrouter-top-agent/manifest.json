@@ -1,0 +1,81 @@
+{
+  "uid": "2f9b4c71-8d3a-4e20-9a51-6c84d2e0b193",
+  "version": "0.2.0",
+  "name": "OpenRouter Top Agent",
+  "subname": "AI Agents",
+  "description": "Most used AI agent / app on OpenRouter with a live trend sparkline",
+  "author": {
+    "name": "Jirka Herník",
+    "url": "https://github.com/rammicz/braiins-deck-widgets"
+  },
+  "binary": "bin/openrouter-top-agent",
+  "icon": "assets/icon.svg",
+  "category": "utility",
+  "settings": [],
+  "supported_viewports": [
+    {
+      "type": "rectangular",
+      "min_width": 317,
+      "max_width": 1280,
+      "min_height": 238,
+      "max_height": 480
+    },
+    {
+      "type": "round",
+      "min_width": 480,
+      "max_width": 480,
+      "min_height": 480,
+      "max_height": 480
+    }
+  ],
+  "params": {
+    "window": {
+      "name": "Time window",
+      "description": "Ranking timeframe for OpenRouter apps & agents",
+      "type": "string",
+      "default_value": "week",
+      "enum_control": "radio",
+      "enum_values": [
+        { "value": "day", "label": "24H" },
+        { "value": "week", "label": "7D" },
+        { "value": "month", "label": "30D" }
+      ]
+    },
+    "filter": {
+      "name": "Category filter",
+      "description": "Show only AI agents (CLI/coding/personal agents) or all OpenRouter apps",
+      "type": "string",
+      "default_value": "agents",
+      "enum_control": "radio",
+      "enum_values": [
+        { "value": "agents", "label": "Agents only" },
+        { "value": "all", "label": "All apps" }
+      ]
+    },
+    "api_key": {
+      "name": "OpenRouter API Key (optional)",
+      "description": "Leave empty for zero-setup mode. Optionally add a free OpenRouter key to use the official Data API.",
+      "type": "string",
+      "format": "password",
+      "default_value": "",
+      "placeholder": "sk-or-v1-... (optional)",
+      "max_length": 256
+    },
+    "show_runner_ups": {
+      "name": "Show Top agents list",
+      "description": "Show runner-up agents on Large and Full viewports",
+      "type": "boolean",
+      "default_value": true
+    },
+    "refresh_minutes": {
+      "name": "Refresh interval",
+      "description": "How often to refresh OpenRouter agent rankings",
+      "type": "integer",
+      "default_value": 15,
+      "min": 5,
+      "max": 120,
+      "step": 5,
+      "unit": "min"
+    }
+  }
+}

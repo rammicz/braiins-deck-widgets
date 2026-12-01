@@ -6,7 +6,7 @@
   "description": "Display YouTube channel subscriber count by @handle",
   "author": {
     "name": "Jirka Herník",
-    "url": "https://github.com/rammicz/braiins-deck-youtube-subscribers"
+    "url": "https://github.com/rammicz/braiins-deck-widgets"
   },
   "binary": "bin/youtube-subscribers",
   "icon": "assets/icon.svg",

@@ -1,0 +1,13 @@
+[package]
+name = "youtube-subscribers"
+version = "0.2.1"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Braiins Deck WASM widget displaying live YouTube channel subscriber count by handle."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+bmc-wasm-sdk.workspace = true

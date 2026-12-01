@@ -1,0 +1,97 @@
+{
+  "uid": "9a4e6b21-1c84-4d75-a3f0-5b82c9e14d62",
+  "version": "0.2.0",
+  "name": "GitHub Trending Issue",
+  "subname": "Dev Pulse",
+  "description": "Most trending open GitHub issue ranked by reactions or comments",
+  "author": {
+    "name": "Jirka Herník",
+    "url": "https://github.com/rammicz/braiins-deck-widgets"
+  },
+  "binary": "bin/github-trending-issue",
+  "icon": "assets/icon.svg",
+  "category": "utility",
+  "settings": [],
+  "supported_viewports": [
+    {
+      "type": "rectangular",
+      "min_width": 317,
+      "max_width": 1280,
+      "min_height": 238,
+      "max_height": 480
+    },
+    {
+      "type": "round",
+      "min_width": 480,
+      "max_width": 480,
+      "min_height": 480,
+      "max_height": 480
+    }
+  ],
+  "params": {
+    "window": {
+      "name": "Time window",
+      "description": "Only include open issues created within this recent period",
+      "type": "string",
+      "default_value": "7d",
+      "enum_control": "radio",
+      "enum_values": [
+        { "value": "1d", "label": "24H" },
+        { "value": "7d", "label": "7D" },
+        { "value": "30d", "label": "30D" }
+      ]
+    },
+    "sort": {
+      "name": "Sort by",
+      "description": "Rank trending issues by reaction count or comment count",
+      "type": "string",
+      "default_value": "reactions",
+      "enum_control": "radio",
+      "enum_values": [
+        { "value": "reactions", "label": "Reactions" },
+        { "value": "comments", "label": "Comments" }
+      ]
+    },
+    "repo": {
+      "name": "Repository filter (optional)",
+      "description": "Limit to one repository (e.g. owner/repo) or leave empty for all of GitHub",
+      "type": "string",
+      "default_value": "",
+      "placeholder": "owner/repo (optional)",
+      "max_length": 128
+    },
+    "language": {
+      "name": "Language filter (optional)",
+      "description": "Filter issues by repository language (e.g. rust, typescript, python)",
+      "type": "string",
+      "default_value": "",
+      "placeholder": "rust (optional)",
+      "max_length": 48
+    },
+    "show_avatar": {
+      "name": "Show author avatar",
+      "description": "Download and display the issue author's circular GitHub avatar",
+      "type": "boolean",
+      "default_value": true
+    },
+    "github_token": {
+      "name": "GitHub Token (optional)",
+      "description": "Optional Personal Access Token to raise GitHub Search API rate limits",
+      "type": "string",
+      "format": "password",
+      "default_value": "",
+      "placeholder": "ghp_... (optional)",
+      "max_length": 256
+    },
+    "refresh_minutes": {
+      "name": "Refresh interval",
+      "description": "How often to refresh trending GitHub issues",
+      "type": "integer",
+      "default_value": 15,
+      "min": 5,
+      "max": 120,
+      "step": 5,
+      "unit": "min"
+    }
+  }
+}

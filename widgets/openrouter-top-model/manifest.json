@@ -1,0 +1,68 @@
+{
+  "uid": "7c3a8e14-5b92-4f10-8d6c-2e91a4f7b305",
+  "version": "0.2.0",
+  "name": "OpenRouter Top Model",
+  "subname": "AI Rankings",
+  "description": "Most used LLM model on OpenRouter with a live sparkline chart",
+  "author": {
+    "name": "Jirka Herník",
+    "url": "https://github.com/rammicz/braiins-deck-widgets"
+  },
+  "binary": "bin/openrouter-top-model",
+  "icon": "assets/icon.svg",
+  "category": "utility",
+  "settings": [],
+  "supported_viewports": [
+    {
+      "type": "rectangular",
+      "min_width": 317,
+      "max_width": 1280,
+      "min_height": 238,
+      "max_height": 480
+    },
+    {
+      "type": "round",
+      "min_width": 480,
+      "max_width": 480,
+      "min_height": 480,
+      "max_height": 480
+    }
+  ],
+  "params": {
+    "api_key": {
+      "name": "OpenRouter API Key (optional)",
+      "description": "Leave empty for zero-setup mode. Add a free OpenRouter key for instant multi-day daily history via Data API.",
+      "type": "string",
+      "format": "password",
+      "default_value": "",
+      "placeholder": "sk-or-v1-... (optional)",
+      "max_length": 256
+    },
+    "history_days": {
+      "name": "Chart history window",
+      "description": "Days of daily token history fetched when using an OpenRouter API key",
+      "type": "integer",
+      "default_value": 14,
+      "min": 7,
+      "max": 30,
+      "step": 1,
+      "unit": "d"
+    },
+    "show_runner_ups": {
+      "name": "Show Top models list",
+      "description": "Show runner-up models on Large and Full viewports",
+      "type": "boolean",
+      "default_value": true
+    },
+    "refresh_minutes": {
+      "name": "Refresh interval",
+      "description": "How often to refresh OpenRouter model rankings",
+      "type": "integer",
+      "default_value": 15,
+      "min": 5,
+      "max": 120,
+      "step": 5,
+      "unit": "min"
+    }
+  }
+}

@@ -1,15 +1,23 @@
-[package]
-name = "youtube-subscribers"
-version = "0.2.1"
+[workspace]
+resolver = "3"
+members = [
+    "crates/deck-charts",
+    "crates/openrouter",
+    "widgets/youtube-subscribers",
+    "widgets/openrouter-top-model",
+    "widgets/openrouter-top-agent",
+    "widgets/github-trending-issue",
+]
+
+[workspace.package]
 edition = "2024"
 license = "GPL-3.0-or-later"
-description = "Braiins Deck WASM widget displaying live YouTube channel subscriber count by handle."
+repository = "https://github.com/rammicz/braiins-deck-widgets"
 
-[lib]
-crate-type = ["cdylib"]
-
-[dependencies]
+[workspace.dependencies]
 bmc-wasm-sdk = { git = "https://github.com/BraiinsForge/bmc-main", tag = "v26.10.1" }
+deck-charts = { path = "crates/deck-charts" }
+openrouter = { path = "crates/openrouter" }
 
 [profile.dev]
 opt-level = "z"
