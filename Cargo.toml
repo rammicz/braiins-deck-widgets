@@ -7,6 +7,7 @@ members = [
     "widgets/openrouter-top-model",
     "widgets/openrouter-top-agent",
     "widgets/github-trending-issue",
+    "widgets/donio-campaign",
 ]
 
 [workspace.package]

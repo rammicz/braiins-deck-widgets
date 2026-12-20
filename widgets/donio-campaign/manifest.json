@@ -1,0 +1,64 @@
+{
+  "uid": "4021fc7a-79db-4225-8165-98e03811b217",
+  "version": "0.1.0",
+  "name": "Donio Campaign",
+  "subname": "Crowdfunding",
+  "description": "Live Donio campaign progress bar, raised amount, and campaign title",
+  "author": {
+    "name": "Jirka Herník",
+    "url": "https://github.com/rammicz/braiins-deck-widgets"
+  },
+  "binary": "bin/donio-campaign",
+  "icon": "assets/icon.svg",
+  "category": "finance",
+  "settings": [],
+  "supported_viewports": [
+    {
+      "type": "rectangular",
+      "min_width": 317,
+      "max_width": 1280,
+      "min_height": 238,
+      "max_height": 480
+    },
+    {
+      "type": "round",
+      "min_width": 480,
+      "max_width": 480,
+      "min_height": 480,
+      "max_height": 480
+    }
+  ],
+  "params": {
+    "campaign": {
+      "name": "Campaign URL or slug",
+      "description": "Donio campaign URL or slug (e.g. https://donio.cz/ceska-ai or ceska-ai)",
+      "type": "string",
+      "default_value": "https://donio.cz/ceska-ai",
+      "placeholder": "https://donio.cz/ceska-ai",
+      "min_length": 2,
+      "max_length": 256
+    },
+    "show_cover_image": {
+      "name": "Show campaign image",
+      "description": "Display the campaign cover photo in the header",
+      "type": "boolean",
+      "default_value": true
+    },
+    "show_milestones": {
+      "name": "Show milestones & details",
+      "description": "Display milestone markers on the progress bar and breakdown",
+      "type": "boolean",
+      "default_value": true
+    },
+    "refresh_minutes": {
+      "name": "Refresh interval",
+      "description": "How often to refresh campaign progress",
+      "type": "integer",
+      "default_value": 5,
+      "min": 1,
+      "max": 120,
+      "step": 1,
+      "unit": "min"
+    }
+  }
+}

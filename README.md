@@ -14,6 +14,7 @@ All widgets work **out of the box without mandatory API keys**, adapt cleanly ac
 | **[OpenRouter Top Agent](widgets/openrouter-top-agent/)** | `#1` most used AI agent / app on OpenRouter (`24H` / `7D` / `30D`) with a live trend sparkline & pace delta. | **Optional** (zero-setup via public rankings, or add a free OpenRouter key for Data API) | [`openrouter-top-agent.nar`](https://github.com/rammicz/braiins-deck-widgets/releases/latest/download/openrouter-top-agent.nar) |
 | **[GitHub Trending Issue](widgets/github-trending-issue/)** | Most trending open GitHub issue ranked by reactions or comments (`24H` / `7D` / `30D`), with optional repo/language filters & author avatar. | **Optional** (works anonymously; optional GitHub token raises Search API rate limits) | [`github-trending-issue.nar`](https://github.com/rammicz/braiins-deck-widgets/releases/latest/download/github-trending-issue.nar) |
 | **[YouTube Subscribers](widgets/youtube-subscribers/)** | Live subscriber count, circular channel avatar, channel name, and total video count for any YouTube `@handle`. | **No** | [`youtube-subscribers.nar`](https://github.com/rammicz/braiins-deck-widgets/releases/latest/download/youtube-subscribers.nar) |
+| **[Donio Campaign](widgets/donio-campaign/)** | Live Donio crowdfunding campaign progress bar, raised amount, target, milestones, and campaign title (`donio.cz` / `donio.sk`). | **No** | [`donio-campaign.nar`](https://github.com/rammicz/braiins-deck-widgets/releases/latest/download/donio-campaign.nar) |
 
 ---
 
@@ -63,6 +64,10 @@ curl -X POST \
 - Resolves any YouTube `@handle` (default `@jirkahernik`) or channel URL via InnerTube with zero API key setup, optional circular channel avatar, channel title, and total video count.
 - **Parameters:** `handle`, `show_channel_logo`, `show_channel_name`, `show_video_count`, `refresh_minutes`.
 
+### 5. Donio Campaign (`donio-campaign`)
+- Tracks any `donio.cz` or `donio.sk` campaign (default `https://donio.cz/ceska-ai`) with zero API keys, displaying the campaign title, raised amount, target, milestone-segmented progress bar, donor count, and days remaining.
+- **Parameters:** `campaign` (URL or slug), `show_cover_image`, `show_milestones`, `refresh_minutes`.
+
 ---
 
 ## Workspace Architecture
@@ -76,7 +81,8 @@ braiins-deck-widgets/
 │   ├── openrouter-top-model/     # OpenRouter Top Model widget
 │   ├── openrouter-top-agent/     # OpenRouter Top Agent widget
 │   ├── github-trending-issue/    # GitHub Trending Issue widget
-│   └── youtube-subscribers/      # YouTube Subscribers widget
+│   ├── youtube-subscribers/      # YouTube Subscribers widget
+│   └── donio-campaign/           # Donio Campaign crowdfunding widget
 └── .scripts/
     ├── pack_nar.py               # Single-widget Nix Archive (.nar) packager
     └── build_all.py              # Build, validate, package, and optionally upload all widgets
@@ -90,7 +96,7 @@ Requires Rust (`rustup target add wasm32-unknown-unknown`) and Python 3.10+ (no 
 # Run all unit tests across crates and widgets
 cargo test --workspace
 
-# Build and package all 4 widgets into dist/*.nar
+# Build and package all 5 widgets into dist/*.nar
 python .scripts/build_all.py
 
 # Or build & upload a single widget directly to your Braiins Deck

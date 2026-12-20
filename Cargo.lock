@@ -358,6 +358,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "donio-campaign"
+version = "0.1.0"
+dependencies = [
+ "bmc-wasm-sdk",
+ "deck-charts",
+]
+
+[[package]]
 name = "equivalent"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
