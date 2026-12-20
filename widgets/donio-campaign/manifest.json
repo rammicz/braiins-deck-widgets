@@ -1,6 +1,6 @@
 {
   "uid": "4021fc7a-79db-4225-8165-98e03811b217",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "name": "Donio Campaign",
   "subname": "Crowdfunding",
   "description": "Live Donio campaign progress bar, raised amount, and campaign title",
@@ -54,10 +54,10 @@
       "name": "Refresh interval",
       "description": "How often to refresh campaign progress",
       "type": "integer",
-      "default_value": 5,
-      "min": 1,
+      "default_value": 20,
+      "min": 5,
       "max": 120,
-      "step": 1,
+      "step": 5,
       "unit": "min"
     }
   }

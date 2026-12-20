@@ -3,8 +3,8 @@
 use bmc_wasm_sdk::params::Params;
 
 pub const DEFAULT_CAMPAIGN: &str = "https://donio.cz/ceska-ai";
-pub const DEFAULT_REFRESH_MINUTES: i32 = 5;
-const MIN_REFRESH_MINUTES: i32 = 1;
+pub const DEFAULT_REFRESH_MINUTES: i32 = 20;
+const MIN_REFRESH_MINUTES: i32 = 5;
 const MAX_REFRESH_MINUTES: i32 = 120;
 
 /// Supported Donio regional domains.
@@ -104,7 +104,7 @@ impl WidgetConfig {
             self.refresh_minutes
                 .clamp(MIN_REFRESH_MINUTES, MAX_REFRESH_MINUTES),
         )
-        .unwrap_or(5);
+        .unwrap_or(20);
         mins.saturating_mul(60_000)
     }
 }
@@ -207,6 +207,13 @@ mod tests {
         let cfg = WidgetConfig::default();
         assert_eq!(cfg.target.url, "https://donio.cz/ceska-ai");
         assert_eq!(cfg.target.host.currency_symbol(), "Kč");
-        assert_eq!(cfg.refresh_interval_ms(), 300_000);
+        assert_eq!(cfg.refresh_minutes, 20);
+        assert_eq!(cfg.refresh_interval_ms(), 1_200_000);
+
+        let too_fast = WidgetConfig {
+            refresh_minutes: 1,
+            ..WidgetConfig::default()
+        };
+        assert_eq!(too_fast.refresh_interval_ms(), 300_000);
     }
 }

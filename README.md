@@ -66,7 +66,7 @@ curl -X POST \
 
 ### 5. Donio Campaign (`donio-campaign`)
 - Tracks any `donio.cz` or `donio.sk` campaign (default `https://donio.cz/ceska-ai`) with zero API keys, displaying the campaign title, raised amount, target, milestone-segmented progress bar, donor count, and days remaining.
-- **Parameters:** `campaign` (URL or slug), `show_cover_image`, `show_milestones`, `refresh_minutes`.
+- **Parameters:** `campaign` (URL or slug), `show_cover_image`, `show_milestones`, `refresh_minutes` (`5–120`, default `20`).
 
 ---
 
