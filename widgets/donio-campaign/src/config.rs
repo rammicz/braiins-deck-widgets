@@ -24,6 +24,14 @@ impl DonioHost {
     }
 
     #[must_use]
+    pub const fn tld(self) -> &'static str {
+        match self {
+            Self::Cz => "cz",
+            Self::Sk => "sk",
+        }
+    }
+
+    #[must_use]
     pub const fn currency_symbol(self) -> &'static str {
         match self {
             Self::Cz => "Kč",

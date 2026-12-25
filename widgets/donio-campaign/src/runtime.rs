@@ -14,7 +14,9 @@ use crate::state::WidgetState;
 
 const FETCH_TIMEOUT: Duration = Duration::from_secs(15);
 const RETRY_DELAY_MS: u32 = 15_000;
-const COVER_DECODE_PX: u32 = 160;
+// 16:9, matching the cover slot in the layout.
+const COVER_DECODE_W: u32 = 480;
+const COVER_DECODE_H: u32 = 270;
 const COVER_SLOT: BitmapSlot = BitmapSlot::new("campaign_cover");
 
 struct HostJson<'a>(&'a JsonDoc);
@@ -191,8 +193,8 @@ fn on_cover_response(response: &FetchResponse) {
 
     let job = COVER_SLOT.set_fit(
         response.body(),
-        COVER_DECODE_PX,
-        COVER_DECODE_PX,
+        COVER_DECODE_W,
+        COVER_DECODE_H,
         true,
         url.as_bytes(),
         on_cover_decoded,
